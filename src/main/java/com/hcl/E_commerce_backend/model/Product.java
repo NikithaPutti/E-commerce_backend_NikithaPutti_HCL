@@ -1,24 +1,48 @@
 
 package com.hcl.E_commerce_backend.model;
 
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+
+@Entity
+@Table(name = "products")
 public class Product {
 
-    private Integer id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @NotBlank(message = "Product title is required")
     private String title;
+
+    @NotNull(message = "Product price is required")
+    @Positive(message = "Product price must be greater than zero")
     private Double price;
+
+    @NotBlank(message = "Product description is required")
+    @Column(length = 2000)
     private String description;
+
+    @NotBlank(message = "Product category is required")
     private String category;
+
+    @NotBlank(message = "Product image URL is required")
     private String image;
-    private Rating rating;
+
+    @PositiveOrZero(message = "Rating cannot be negative")
+    private Double ratingRate;
+
+    @PositiveOrZero(message = "Rating count cannot be negative")
+    private Integer ratingCount;
 
     public Product() {
     }
 
-    public Integer getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -62,36 +86,19 @@ public class Product {
         this.image = image;
     }
 
-    public Rating getRating() {
-        return rating;
+    public Double getRatingRate() {
+        return ratingRate;
     }
 
-    public void setRating(Rating rating) {
-        this.rating = rating;
+    public void setRatingRate(Double ratingRate) {
+        this.ratingRate = ratingRate;
     }
 
-    public static class Rating {
+    public Integer getRatingCount() {
+        return ratingCount;
+    }
 
-        private Double rate;
-        private Integer count;
-
-        public Rating() {
-        }
-
-        public Double getRate() {
-            return rate;
-        }
-
-        public void setRate(Double rate) {
-            this.rate = rate;
-        }
-
-        public Integer getCount() {
-            return count;
-        }
-
-        public void setCount(Integer count) {
-            this.count = count;
-        }
+    public void setRatingCount(Integer ratingCount) {
+        this.ratingCount = ratingCount;
     }
 }
